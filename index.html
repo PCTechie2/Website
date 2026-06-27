@@ -1,1 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parth Chauhan | Portfolio</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: #0f172a; color: #f8fafc; font-family: 'Segoe UI', system-ui, sans-serif; overflow-x: hidden; position: relative; }
+        
+        /* Background Particles Canvas Setup */
+        #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: 1; pointer-events: none; }
+        .main-content { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+        
+        /* Section Containers */
+        section, header { padding: 60px 0; border-bottom: 1px solid #1e293b; }
+        
+        /* Typography Elements */
+        .orange-text { color: #f97316; }
+        .accent-title { font-family: monospace; font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+        .main-name { font-size: 3.8rem; font-weight: 800; line-height: 1.1; margin-bottom: 5px; letter-spacing: -1px; }
+        .sub-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 15px; }
+        
+        /* General Pill Badges */
+        .status-badge { display: inline-flex; align-items: center; border: 1px solid #22c55e; background: rgba(34, 197, 94, 0.1); padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 25px; letter-spacing: 0.5px; }
+        .pulse-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; margin-right: 8px; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { transform: scale(0.8); opacity: 0.5; } 50% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(0.8); opacity: 0.5; } }
+        
+        .skill-capsule { display: inline-block; border: 1px solid #334155; background: #111827; padding: 8px 20px; border-radius: 25px; font-size: 0.95rem; font-weight: 600; margin-bottom: 30px; }
+        .quote-block { font-size: 1.8rem; font-weight: 700; line-height: 1.3; max-width: 750px; margin-bottom: 35px; }
+        .body-desc { color: #94a3b8; font-size: 1.1rem; line-height: 1.7; margin-bottom: 25px; font-weight: 400; }
+        
+        /* Counter Metrics Grid */
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; max-width: 600px; }
+        .stat-card h3 { font-size: 2.5rem; font-weight: 800; color: #f97316; }
+        .stat-card p { font-size: 0.85rem; color: #64748b; font-weight: 700; letter-spacing: 0.5px; margin-top: 5px; }
+        
+        /* About Me Split Columns Grid Layout */
+        .about-split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: start; }
+        .about-left h2 { font-size: 2.2rem; font-weight: 800; line-height: 1.2; margin-bottom: 30px; }
+        .values-panel { background: rgba(17, 24, 39, 0.7); border: 1px solid #1e293b; border-radius: 12px; padding: 30px; }
+        .values-panel h4 { font-size: 0.85rem; color: #f97316; font-family: monospace; letter-spacing: 1px; margin-bottom: 5px; }
+        .values-panel h3 { font-size: 1.6rem; font-weight: 700; margin-bottom: 25px; }
+        .values-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+        .value-card { background: rgba(15, 23, 42, 0.6); border: 1px solid #334155; padding: 15px; border-radius: 8px; display: flex; align-items: flex-start; gap: 12px; }
+        .value-icon { font-size: 1.3rem; margin-top: 2px; }
+        .value-card h5 { font-size: 1rem; font-weight: 700; margin-bottom: 3px; }
+        .value-card p { font-size: 0.85rem; color: #94a3b8; line-height: 1.4; }
+        
+        /* Education Section Card Layout */
+        .section-center-title { text-align: center; margin-bottom: 40px; }
+        .section-center-title p { font-size: 0.9rem; font-weight: 700; letter-spacing: 1px; color: #f97316; margin-bottom: 5px; }
+        .section-center-title h2 { font-size: 2.5rem; font-weight: 800; }
+        .edu-card { background: rgba(17, 24, 39, 0.8); border: 1px solid #1e293b; border-top: 4px solid #f97316; border-radius: 12px; padding: 30px; display: flex; align-items: center; gap: 25px; max-width: 800px; margin: 0 auto; }
+        .edu-icon-box { background: #1e1b18; border: 1px solid #432612; width: 60px; height: 60px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: #f97316; flex-shrink: 0; }
+        .edu-details h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 5px; }
+        .edu-details h4 { font-size: 1.1rem; color: #f97316; font-weight: 600; margin-bottom: 10px; }
+        .edu-meta { display: flex; gap: 20px; font-size: 0.9rem; color: #64748b; font-weight: 500; }
+        
+        /* Typing cursor effect style logic */
+        .typing-cursor { font-weight: 300; animation: blink 0.7s infinite; margin-left: 2px; }
+        @keyframes blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 
+        /* Responsive Layout Overrides */
+        @media (max-width: 768px) {
+            .main-name { font-size: 2.8rem; }
+            .about-split { grid-template-columns: 1fr; gap: 30px; }
+            .stats-grid { grid-template-columns: repeat(3, 1fr); }
+            .edu-card { flex-direction: column; text-align: center; gap: 15px; }
+            .edu-meta { justify-content: center; flex-wrap: wrap; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particle Constellation Background Canvas Overlay Block Component -->
+    <div id="particles-js"></div>
+
+    <div class="main-content">
+        
+        <!-- ================= HERO SECTION (image_8b421f.jpg) ================= -->
+        <header>
+            <div class="status-badge">
+                <div class="pulse-dot"></div> STATUS: AVAILABLE
+            </div>
+            <div class="orange-text accent-title">&gt; Hello, I'm</div>
+            <h1 class="main-name"><span id="typing-name" class="orange-text"></span><span class="typing-cursor orange-text">|</span></h1>
+            <h2 class="sub-title orange-text">Senior IT Executive</h2>
+            
+            <div class="skill-capsule">
+                IT Operations <span class="orange-text">|</span> System Administration <span class="orange-text">|</span> Network & Security Management
+            </div>
+            
+            <h3 class="quote-block">"Ensuring Secure, Stable, and High-Availability IT Infrastructure"</h3>
+            
+            <!-- Updated core description string featuring new metrics data pointers -->
+            <p class="body-desc">
+                I am a results-driven Senior IT Executive with 3+ years of hands-on experience in corporate IT environments. Beginning my career as a Desktop Support Engineer, I consistently expanded my technical capabilities to transition into leading IT operations, system administration, network support, and infrastructure management. My core expertise includes enterprise support, endpoint security, patch management, Active Directory, Windows Server administration, network & system monitoring, data backup, IT inventory management, global US client support, end-to-end user onboarding/offboarding, and ensuring business continuity across IT operations.
+            </p>
+            <p class="body-desc">
+                I specialize in troubleshooting complex technical issues, implementing security protocols, improving system performance, and maintaining high-availability IT environments. My focus is on operational excellence, security compliance, and delivering reliable IT solutions that support business growth and user productivity. I bring a strong combination of technical expertise, a leadership mindset, and proactive problem-solving to modern IT operations.
+            </p>
+            
+            <!-- Dynamic Stats/Counter Matrix Tracker block -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>3.5+</h3>
+                    <p>YEARS EXPERIENCE</p>
+                </div>
+                <div class="stat-card">
+                    <h3>150+</h3>
+                    <p>SYSTEMS MANAGED</p>
+                </div>
+                <div class="stat-card">
+                    <h3>90%+</h3>
+                    <p>UPTIME ACHIEVED</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================= ABOUT & VALUES SECTION (image_8b429f.jpg) ================= -->
+        <section id="about">
+            <div class="about-split">
+                <div class="about-left">
+                    <p class="orange-text" style="font-family: monospace; font-weight: 700; margin-bottom: 5px;">GET TO KNOW ME</p>
+                    <h2>Passionate About Building <span class="orange-text">Secure, Reliable & Scalable</span> IT Environments</h2>
+                    <p class="body-desc" style="font-size: 1rem;">My professional approach centers heavily on continuous learning and proactive troubleshooting. I look at every technical infrastructure failure not just as an incident to close quickly, but as a crucial optimization framework opportunity to build better fail-safes, prevent system runtime problems long-term, and secure enterprise assets thoroughly.</p>
+                </div>
+                
+                <div class="about-right">
+                    <div class="values-panel">
+                        <h4>WHAT I STAND FOR</h4>
+                        <h3>Professional Values</h3>
+                        <div class="values-grid">
+                            <div class="value-card">
+                                <div class="value-icon orange-text">🛡️</div>
+                                <div>
+                                    <h5>Security First</h5>
+                                    <p>Hardened endpoints, patched systems, zero-trust mindset.</p>
+                                </div>
+                            </div>
+                            <div class="value-card">
+                                <div class="value-icon orange-text">🔄</div>
+                                <div>
+                                    <h5>Continuous Improvement</h5>
+                                    <p>Refining processes, tools, and skills—every single day.</p>
+                                </div>
+                            </div>
+                            <div class="value-card">
+                                <div class="value-icon orange-text">🌐</div>
+                                <div>
+                                    <h5>Enterprise IT Operations</h5>
+                                    <p>Stable, scalable infrastructure built for real businesses.</p>
+                                </div>
+                            </div>
+                            <div class="value-card">
+                                <div class="value-icon orange-text">🚀</div>
+                                <div>
+                                    <h5>Innovation & Automation</h5>
+                                    <p>Automating the routine so teams can focus on outcomes.</p>
+                                </div>
+                            </div>
+                            <div class="value-card">
+                                <div class="value-icon orange-text">🤝</div>
+                                <div>
+                                    <h5>User-Centric Support</h5>
+                                    <p>Empathy-driven support that respects people's time.</p>
+                                </div>
+                            </div>
+                            <div class="value-card">
+                                <div class="value-icon orange-text">📈</div>
+                                <div>
+                                    <h5>Operational Excellence</h5>
+                                    <p>Reliable, measurable, and resilient day-to-day delivery.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= EDUCATION SECTION (image_8b42da.png) ================= -->
+        <section id="education">
+            <div class="section-center-title">
+                <p>ACADEMIC BACKGROUND</p>
+                <h2>Education</h2>
+            </div>
+            
+            <div class="edu-card">
+                <div class="edu-icon-box">🎓</div>
+                <div class="edu-details">
+                    <h3>Bachelor of Commerce</h3>
+                    <h4>City C.U. Shah Commerce College</h4>
+                    <div class="edu-meta">
+                        <span>📍 Ahmedabad, Gujarat, India</span>
+                        <span>📅 Graduated: 2019</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Injecting high performance particle logic via open-source CDN resource smoothly -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Keep screen fixed firmly at top upon reload sequence execution
+            window.scrollTo(0, 0);
+            if (history.scrollRestoration) { history.scrollRestoration = 'manual'; }
+
+            // Fast Letter Typing Configuration Script Logic
+            const nameText = "Parth Chauhan";
+            const nameContainer = document.getElementById("typing-name");
+            const cursor = document.querySelector(".typing-cursor");
+            let nameIndex = 0;
+
+            function typeName() {
+                if (nameIndex < nameText.length) {
+                    nameContainer.textContent += nameText.charAt(nameIndex);
+                    nameIndex++;
+                    setTimeout(typeName, 40);
+                } else {
+                    if(cursor) cursor.style.display = 'none';
+                }
+            }
+            setTimeout(typeName, 300);
+
+            // Integrated Constellation Particle System Engine
+            particlesJS("particles-js", {
+                "particles": {
+                    "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+                    "color": { "value": ["#f97316", "#38bdf8", "#64748b"] },
+                    "shape": { "type": "circle" },
+                    "opacity": { "value": 0.4, "random": true },
+                    "size": { "value": 3, "random": true },
+                    "line_linked": { "enable": true, "distance": 130, "color": "#334155", "opacity": 0.35, "width": 1 },
+                    "move": { "enable": true, "speed": 1.2, "direction": "none", "random": true, "straight": false, "out_mode": "out" }
+                },
+                "interactivity": { "detect_on": "window", "events": { "onhover": { "enable": false } } },
+                "retina_detect": true
+            });
+        });
+    </script>
+</body>
+</html>
